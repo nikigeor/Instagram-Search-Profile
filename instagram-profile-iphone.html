@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instagram Profile – iPhone</title>
+<style>
+:root{--bg:#e9e9ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1c1e}}
+:root[data-theme="dark"]{--bg:#1c1c1e}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#121212;overflow-x:hidden}
+.wrap{margin:12px auto}
+.stage{width:414px;height:868px;padding:12px;transform-origin:0 0}
+.phone{position:relative;width:390px;height:844px;border-radius:55px;overflow:hidden;background:#fff;box-shadow:0 0 0 12px #111,0 20px 60px rgba(0,0,0,.35)}
+.scroll{position:absolute;inset:0;overflow-y:auto;padding:102px 0 90px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.fx{position:absolute;left:0;right:0;background:#fff;z-index:3}
+.status{top:0;height:54px}
+.tm{position:absolute;left:50px;top:16px;font-weight:600;font-size:16px}
+.sig{position:absolute;left:286px;top:20px}
+.island{position:absolute;top:11px;left:133px;width:124px;height:36px;background:#000;border-radius:18px;z-index:4}
+.hdr{top:54px;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.hdr b{font-size:22px}
+.ic{display:flex;gap:20px;align-items:center}
+.ic svg,.tabbar svg{cursor:pointer}
+.tabbar{bottom:0;height:83px;border-top:1px solid #dbdbdb;display:flex;justify-content:space-around;padding-top:14px;align-items:flex-start}
+.home{position:absolute;bottom:8px;left:128px;width:134px;height:5px;border-radius:3px;background:#121212;z-index:4}
+.gap{height:0;transition:height .3s ease}
+.gap.open{height:54px}
+.sbar{position:absolute;top:102px;left:0;right:0;height:54px;z-index:2;background:#fff;padding:6px 16px 10px;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .25s ease}
+.sbar.show{transform:none;opacity:1;pointer-events:auto}
+.sbar input{width:100%;border:0;background:#efefef;border-radius:10px;padding:9px 12px;font-size:15px;outline:none}
+.sbar input::placeholder{color:#a8a8a8;transition:color .2s ease}
+.sbar input:hover::placeholder{color:#4a4a4a}
+.top{display:flex;align-items:center;gap:22px;padding:8px 16px}
+.ring{width:90px;height:90px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5);flex:none}
+.av{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:#ffc27a;overflow:hidden}
+.av svg,.mini svg,.tabav svg{display:block}
+.stats{flex:1;display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:17px}.stats span{font-size:13px}
+.bio{padding:4px 16px 0;font-size:14px;line-height:1.35}
+.btns{display:flex;gap:8px;padding:12px 16px}
+.btns button{flex:1;border:0;border-radius:8px;padding:8px;font-weight:600;font-size:14px;cursor:pointer;background:#efefef;color:#121212}
+.btns button.f{background:#0095f6;color:#fff}
+.tabs{display:flex;justify-content:center;padding:10px 0 8px;border-bottom:1px solid #121212}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:1.5px}
+.t{position:relative;aspect-ratio:1;overflow:hidden;background:#ddd;content-visibility:auto;contain-intrinsic-size:auto 130px}
+.t.hide{display:none}
+.t svg{width:100%;height:100%;display:block}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:16px 7px 6px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));line-height:1.25}
+.cap b{display:block;font-size:13px}.cap span{font-size:11px;opacity:.92}
+.t{cursor:pointer}
+.pv{position:absolute;left:0;right:0;top:54px;bottom:83px;z-index:5;background:#fff;overflow-y:auto;scrollbar-width:none;transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease}
+.pv::-webkit-scrollbar{display:none}
+.pv.open{transform:none;opacity:1;pointer-events:auto}
+.pvh{display:flex;justify-content:space-between;align-items:center;padding:6px 16px;height:48px}
+.pvh b{font-size:16px}
+.pvu{display:flex;align-items:center;gap:10px;padding:6px 14px}
+.mini{width:32px;height:32px;border-radius:50%;background:#ffc27a;overflow:hidden}
+.pvu b{font-size:14px;flex:1}
+.pvimg{width:390px;height:390px}
+.pvimg svg{width:100%;height:100%;display:block}
+.pva{display:flex;gap:16px;padding:10px 14px 4px;align-items:center}
+.pva .r{margin-left:auto}
+.pvl{padding:2px 14px;font-weight:700;font-size:14px}
+.pvc{padding:4px 14px;font-size:14px;line-height:1.35}
+.pvc a{color:#00376b}
+.pvd{padding:4px 14px 20px;font-size:11px;color:#8e8e8e;letter-spacing:.2px}
+.none{display:none;text-align:center;color:#8e8e8e;padding:40px 16px;font-size:14px}
+</style></head><body>
+<div class="wrap" id="wrap"><div class="stage" id="stage"><div class="phone">
+<div class="scroll">
+<div class="gap" id="gap"></div>
+<div class="top"><div class="ring"><div class="av"></div></div>
+<div class="stats"><div><b>4,078</b><span>Posts</span></div><div><b>12.4K</b><span>Followers</span></div><div><b>612</b><span>Following</span></div></div></div>
+<div class="bio"><b>Maya Reyes</b><br>Content Creator. Coffee, sunsets and road trips.<br>Dallas, TX</div>
+<div class="btns"><button class="f" id="fb">Follow</button><button>Message</button></div>
+<div class="tabs"><svg width="24" height="24" viewBox="0 0 24 24" fill="#121212"><rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/></svg></div>
+<div class="none" id="near" style="padding:10px 16px 6px">No posts on that exact date. Showing posts within a week of it.</div>
+<div class="grid" id="grid"></div><div class="none" id="none">No posts match that search.</div>
+</div>
+<div class="fx status"><span class="tm">9:41</span>
+<svg class="sig" width="80" height="14" viewBox="0 0 80 14"><g fill="#121212"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/></g><rect x="42" y="1" width="25" height="12" rx="4" fill="none" stroke="#121212" opacity=".5"/><rect x="44" y="3" width="21" height="8" rx="2.5" fill="#121212"/><rect x="68" y="5" width="2" height="4" rx="1" fill="#121212" opacity=".5"/></svg></div>
+<div class="island"></div>
+<div class="fx hdr"><b>maya.reyes</b><div class="ic">
+<svg id="plus" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+<svg id="srch" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div></div>
+<div class="sbar" id="sbar"><input id="q" placeholder="Search hashtags or dates..." autocomplete="off"></div>
+<div class="fx tabbar">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9l5 3-5 3z"/></svg>
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg>
+<div class="tabav" style="width:26px;height:26px;border-radius:50%;overflow:hidden;background:#ffc27a;border:2px solid #121212"></div></div>
+<div class="pv" id="pv">
+<div class="pvh"><svg id="pvb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer"><path d="M15 5l-7 7 7 7"/></svg><b>Posts</b><span style="width:24px"></span></div>
+<div class="pvu"><div class="mini"></div><b>maya.reyes</b><svg width="24" height="24" viewBox="0 0 24 24" fill="#121212"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+<div class="pvimg" id="pvi"></div>
+<div class="pva"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3.5-7.1L21 21l-1.2-4.3A8.9 8.9 0 0021 12z"/></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M22 3L10 14M22 3l-7 18-5-7-7-5z"/></svg><svg class="r" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-5-6 5z"/></svg></div>
+<div class="pvl" id="pvl"></div>
+<div class="pvc" id="pvc"></div>
+<div class="pvd" id="pvd"></div>
+</div>
+<div class="home"></div>
+</div></div></div>
+<script>
+const tags=[["beach","beach"],["school","school"],["friends","friends"],["coffee","coffee"],["sunset","sunset"],["roadtrip","roadtrip"],["food","food"],["family","family"],["hiking","hiking"],["concert","concert"],["birthday","birthday"],["pets","pets"],["study","study"],["gym","gym"],["travel","travel"],["art","art"],["summer","beach"],["exams","study"],["bestie","friends"],["latte","coffee"],["sunrise","sunset"],["drive","roadtrip"],["brunch","food"],["holiday","family"],["camping","hiking"],["festival","concert"],["party","birthday"],["puppy","pets"],["graduation","school"],["workout","gym"],["vacation","travel"],["sketch","art"]];
+const FM=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const CAP=["Good vibes only.","Making memories.","Take me back.","Little moments.","No filter needed.","Weekend mood."];
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const R=(x,y,w,h,f,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
+const P=(p,f)=>`<polygon points="${p}" fill="${f}"/>`;
+const G=(i,a,b)=>`<defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g${i})"/>`;
+const sc={
+beach:(i,r)=>G(i,'#5ec8f2','#dff4ff')+C(60+r()*25,20,9,'#ffe08a')+R(0,52,100,22,'#1e90c8')+R(0,70,100,30,'#f2d7a0')+P('28,44 52,44 40,30','#e8505b')+R(39,44,2,28,'#7a5a3a')+'<path d="M0 60q12-6 25 0t25 0 25 0 25 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/>',
+school:(i,r)=>G(i,'#8ecbff','#e8f6ff')+R(15,38,70,52,'#c0563b')+[0,1,2].map(a=>R(22+a*22,46,14,12,'#ffe9a8')).join('')+R(44,70,14,20,'#6b3a2a')+P('12,38 50,22 88,38','#8c3a28')+R(0,88,100,12,'#5cae4f'),
+friends:(i,r)=>G(i,'#ffd6a5','#ffefd9')+[22,50,78].map((x,a)=>C(x,44+r()*4,9,['#f1c27d','#e0a370','#c68642'][a])+R(x-11,54,22,40,['#4f8cff','#ef476f','#06d6a0'][a],10)).join(''),
+coffee:(i,r)=>R(0,0,100,100,'#e9d8c4')+R(0,70,100,30,'#9b6b43')+R(34,40,32,32,'#fff',6)+'<circle cx="68" cy="56" r="8" fill="none" stroke="#fff" stroke-width="4"/>'+R(36,42,28,6,'#6f4a2e')+'<path d="M44 36q-4-8 0-14M54 36q-4-8 0-14" stroke="#b9a58f" stroke-width="2" fill="none"/>',
+sunset:(i,r)=>G(i,'#6a3d9a','#ff8a4c')+C(50,60,14,'#ffe0a0')+P('0,100 0,72 30,62 60,76 100,64 100,100','#2a1b3d'),
+roadtrip:(i,r)=>G(i,'#ffb36b','#ffe7b0')+C(75,28,10,'#fff3c4')+R(0,52,100,10,'#7a9e6b')+P('42,56 58,56 100,100 0,100','#3b3b44')+R(49,64,2,8,'#ffd166')+R(49,80,2,12,'#ffd166'),
+food:(i,r)=>R(0,0,100,100,'#f6e3cf')+C(50,52,36,'#fff')+C(50,52,27,'#f1f1f1')+['#e63946','#f4a261','#2a9d8f','#ffd166','#8ac926'].map(c=>C(36+r()*28,40+r()*24,5+r()*4,c)).join(''),
+family:(i,r)=>G(i,'#bfe3c5','#eaf7ec')+C(80,18,8,'#ffe08a')+[[26,40,22,'#4f8cff'],[52,42,22,'#ef476f'],[70,58,15,'#ffd166'],[84,60,13,'#06d6a0']].map(([x,y,s,c])=>C(x,y,s*.4,'#f1c27d')+R(x-s/2,y+s*.5,s,96-y-s*.5,c,6)).join(''),
+hiking:(i,r)=>G(i,'#7ec8ff','#eaf7ff')+P('0,80 30,35 58,80','#6b7f8f')+P('30,80 66,28 100,80','#4d6272')+P('66,28 59,40 73,40','#fff')+R(0,78,100,22,'#3f7d4a')+[12,80,90].map(x=>P(`${x},64 ${x-6},84 ${x+6},84`,'#2d5e37')).join(''),
+concert:(i,r)=>R(0,0,100,100,'#14102b')+'<g opacity=".4">'+[[10,'#ff4d8d'],[50,'#4dd2ff'],[85,'#ffd24d']].map(([x,c])=>P(`${x},0 ${x+6},0 ${x+r()*40-10},100 ${x-25},100`,c)).join('')+'</g>'+Array.from({length:9},(_,a)=>C(5+a*11,92+r()*4,7,'#07050f')).join(''),
+birthday:(i,r)=>R(0,0,100,100,'#ffd9ec')+R(25,56,50,28,'#f4a8c8',4)+R(25,56,50,8,'#fff',4)+[38,50,62].map(x=>R(x-1,44,2,12,'#4f8cff')+C(x,41,3,'#ffd166')).join('')+C(15,28,9,'#ef476f')+C(86,24,8,'#06d6a0')+C(80,40,7,'#ffd166'),
+pets:(i,r)=>R(0,0,100,100,'#ffe9b8')+'<ellipse cx="28" cy="46" rx="9" ry="16" fill="#7a4a24"/><ellipse cx="72" cy="46" rx="9" ry="16" fill="#7a4a24"/>'+C(50,54,26,'#c68a52')+C(41,48,3,'#222')+C(59,48,3,'#222')+C(50,60,5,'#222')+R(47,66,6,9,'#ef8a9a',3),
+study:(i,r)=>R(0,0,100,100,'#1f2a44')+C(77,52,22,'rgba(255,230,150,.25)')+R(0,72,100,28,'#8a5a3b')+R(22,54,50,20,'#e84a5f',2)+R(26,57,42,14,'#fff',1)+P('68,30 86,30 80,50 74,50','#ffd166')+R(76,50,2,22,'#ccc'),
+gym:(i,r)=>R(0,0,100,100,'#2b2f3a')+R(0,80,100,20,'#1d2027')+R(22,47,56,6,'#cfd3da')+[[12,34,9,32],[22,39,7,22],[71,39,7,22],[79,34,9,32]].map(([x,y,w,h])=>R(x,y,w,h,'#e5e7ec',3)).join(''),
+travel:(i,r)=>G(i,'#4aa3ff','#cfe9ff')+[[20,70,10],[75,28,9],[85,76,12]].map(([x,y,s])=>C(x,y,s,'#fff')+C(x+s,y+2,s*.8,'#fff')).join('')+'<ellipse cx="50" cy="48" rx="22" ry="5" fill="#fff" transform="rotate(-12 50 48)"/>'+P('48,46 58,30 62,32 56,48','#e8eef5'),
+art:(i,r)=>R(0,0,100,100,'#fff4e0')+'<g opacity=".85">'+Array.from({length:9},(_,a)=>C(r()*100,r()*100,6+r()*14,['#ef476f','#ffd166','#06d6a0','#118ab2','#8338ec','#ff9f1c'][a%6])).join('')+'</g>'
+};
+const base=Date.UTC(2026,10,12);let out='';const PO=[];
+for(let i=0;i<4078;i++){
+  let s=i*7919+13;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  const [tag0,scn0]=tags[(i*7+(i>>2))%32],off=i<504?i*2.9:i<1078?1461.6+(i-504)*5:Math.floor(r()*6159),d=new Date(base-Math.round(off)*864e5);
+  const bad=i>=1078&&scn0==='beach'&&d.getUTCFullYear()===2015&&d.getUTCMonth()===3,[tag,scn]=bad?tags[2]:[tag0,scn0];
+  const ds=`${M[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  const t2r=r()<.5?tags[Math.floor(r()*32)][0]:'',t2=(i>=1078&&d.getUTCFullYear()===2015&&d.getUTCMonth()===3&&/^(beach|summer)$/.test(t2r))?'':t2r,dl=`${FM[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`,lk=(90+Math.floor(r()*2600)).toLocaleString('en-US'),cp=CAP[Math.floor(r()*CAP.length)];
+  PO.push([d.getTime(),`<div class="t" data-q="${tag} ${t2} ${ds.toLowerCase()} ${dl.toLowerCase()} ${d.getUTCMonth()+1}" data-n="${d.getUTCFullYear()}-${d.getUTCMonth()+1}-${d.getUTCDate()}" data-ms="${d.getTime()}" data-t="${tag} ${t2}" data-d="${dl}" data-l="${lk}" data-c="${cp}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="filter:hue-rotate(${Math.round(r()*20-10)}deg)">${sc[scn](i,r)}</svg></div>`]);
+}
+PO.sort((a,b)=>b[0]-a[0]);out=PO.map(x=>x[1]).join('');const grid=document.getElementById('grid');grid.innerHTML=out;
+const tiles=[...grid.children],q=document.getElementById('q'),sbar=document.getElementById('sbar'),none=document.getElementById('none');
+const gap=document.getElementById('gap');
+document.getElementById('srch').onclick=()=>{const on=sbar.classList.toggle('show');gap.classList.toggle('open',on);if(on){setTimeout(()=>q.focus({preventScroll:true}),300);}else{q.value='';q.oninput();}};
+q.oninput=()=>{const v=q.value.trim();let n=0,near=false,y,m,dd,mode='',mt=v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/);
+  if(mt){m=+mt[1];dd=+mt[2];y=+mt[3];if(y<100)y+=2000;mode='full';}
+  else if(mt=v.match(/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/)){y=+mt[1];m=+mt[2];dd=+mt[3];mode='full';}
+  else if(mt=v.match(/^(\d{1,2})[\/.\-](\d{4})$/)){m=+mt[1];y=+mt[2];mode='my';}
+  if(mode&&(m<1||m>12||(mode==='full'&&(dd<1||dd>31))))mode='';
+  let ok;
+  if(mode==='full'){const qm=Date.UTC(y,m-1,dd),ex=tiles.filter(t=>t.dataset.n===`${y}-${m}-${dd}`),win=ex.length?ex:tiles.filter(t=>Math.abs(+t.dataset.ms-qm)<=7*864e5),S=new Set(win);near=!ex.length&&win.length>0;ok=t=>S.has(t);}
+  else if(mode==='my'){ok=t=>t.dataset.n.startsWith(`${y}-${m}-`);}
+  else if(/^[\d\s\/.\-]*$/.test(v)&&/[\/.\-]/.test(v)){ok=()=>true;}
+  else{const ts=v.toLowerCase().split(/[^a-z0-9]+/).filter(x=>x&&!/^0+$/.test(x)).map(x=>/^\d+$/.test(x)?x.replace(/^0+/,''):x);ok=t=>{const w=t.dataset.q.split(/[^a-z0-9]+/);return ts.every(x=>w.some(z=>z.startsWith(x)&&!(x.length<3&&z.length>3&&/^\d+$/.test(z))));};}
+  tiles.forEach(t=>{const o=ok(t);t.classList.toggle('hide',!o);if(o)n++;});
+  none.style.display=n?'none':'block';document.getElementById('near').style.display=near?'block':'none';};
+document.addEventListener('click',e=>{if(!sbar.classList.contains('show')||e.target.closest('#sbar')||e.target.closest('#srch')||e.target.closest('.t')||e.target.closest('#pv'))return;sbar.classList.remove('show');gap.classList.remove('open');q.blur();});
+const AV=`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-label="Maya, content creator, smiling in headphones"><rect width="100" height="100" fill="#ffc27a"/><ellipse cx="50" cy="52" rx="27" ry="31" fill="#3b2418"/><path d="M18 100 Q20 76 50 74 Q80 76 82 100Z" fill="#4f5bd5"/><rect x="43" y="62" width="14" height="16" rx="5" fill="#d9966a"/><ellipse cx="50" cy="48" rx="19" ry="22" fill="#e8a87c"/><path d="M30 46 Q30 22 50 22 Q70 22 70 46 Q62 34 50 34 Q38 34 30 46Z" fill="#3b2418"/><circle cx="43" cy="50" r="2.2" fill="#2a1810"/><circle cx="57" cy="50" r="2.2" fill="#2a1810"/><path d="M43 58 Q50 65 57 58" stroke="#a24b3a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="38" cy="56" r="3.5" fill="#f08a7a" opacity=".45"/><circle cx="62" cy="56" r="3.5" fill="#f08a7a" opacity=".45"/><path d="M27 50 Q27 18 50 18 Q73 18 73 50" stroke="#262626" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="22" y="44" width="8" height="16" rx="4" fill="#d62976"/><rect x="70" y="44" width="8" height="16" rx="4" fill="#d62976"/></svg>`;
+document.querySelectorAll('.av,.mini,.tabav').forEach(e=>{e.innerHTML=AV;});
+const fb=document.getElementById('fb');
+fb.onclick=()=>{const on=fb.textContent==='Follow';fb.textContent=on?'Following':'Follow';fb.className=on?'':'f';};
+const pv=document.getElementById('pv'),pvi=document.getElementById('pvi');
+grid.onclick=e=>{const t=e.target.closest('.t');if(!t)return;const D=t.dataset;
+  pvi.innerHTML=t.querySelector('svg').outerHTML;
+  document.getElementById('pvl').textContent=D.l+' likes';
+  document.getElementById('pvc').innerHTML='<b>maya.reyes</b> '+D.c+' '+D.t.trim().split(/\s+/).map(h=>'<a>#'+h+'</a>').join(' ');
+  document.getElementById('pvd').textContent=D.d.toUpperCase();
+  pv.scrollTop=0;pv.classList.add('open');};
+document.getElementById('pvb').onclick=()=>pv.classList.remove('open');
+const wrap=document.getElementById('wrap'),stage=document.getElementById('stage');
+function fit(){const k=Math.min(1,(innerHeight-24)/868,(innerWidth-8)/414);stage.style.transform=`scale(${k})`;wrap.style.width=414*k+'px';wrap.style.height=868*k+'px';}
+addEventListener('resize',fit);fit();
+</script></body></html>
